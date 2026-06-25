@@ -10,7 +10,7 @@
     body {
       font-family: "Noto Serif JP", "游明朝", YuMincho, serif;
       color: #333;
-      background: #fff;
+      background: #f8f8f5;
     }
 
     /* ヘッダー */
@@ -45,12 +45,11 @@
       list-style: none;
       display: flex;
       justify-content: center;
-      gap: 0;
     }
 
     nav ul li a {
       display: block;
-      padding: 14px 24px;
+      padding: 14px 22px;
       text-decoration: none;
       color: #1a3a5c;
       font-size: 0.9rem;
@@ -60,7 +59,6 @@
     }
 
     nav ul li:first-child a { border-left: 1px solid #ccc; }
-
     nav ul li a:hover { background: #1a3a5c; color: white; }
 
     /* メインビジュアル */
@@ -68,90 +66,151 @@
       background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
       color: white;
       text-align: center;
-      padding: 80px 40px;
+      padding: 60px 40px;
     }
 
     .hero h2 {
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: normal;
       letter-spacing: 0.3em;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .hero p {
-      font-size: 1rem;
+      font-size: 0.95rem;
       opacity: 0.9;
       letter-spacing: 0.2em;
       line-height: 2;
     }
 
-    /* コンテンツエリア */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 60px 20px;
+    /* メインレイアウト */
+    .main-layout {
+      display: flex;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      gap: 32px;
     }
 
-    /* セクションタイトル */
-    .section-title {
-      font-size: 1.3rem;
+    /* サイドバー */
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    .sidebar h3 {
+      background: #1a3a5c;
+      color: white;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: normal;
-      color: #1a3a5c;
-      letter-spacing: 0.2em;
-      border-left: 4px solid #1a3a5c;
-      padding-left: 16px;
-      margin-bottom: 32px;
+      letter-spacing: 0.1em;
+      margin-bottom: 0;
     }
 
-    /* 会社概要テーブル */
-    .company-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 60px;
+    .sidebar ul {
+      list-style: none;
+      border: 1px solid #ddd;
+      border-top: none;
     }
 
-    .company-table th {
-      width: 180px;
-      padding: 16px 20px;
+    .sidebar ul li a {
+      display: block;
+      padding: 10px 16px;
+      text-decoration: none;
+      color: #333;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
       background: #f5f0e8;
       color: #1a3a5c;
+    }
+
+    .sidebar ul li:last-child a { border-bottom: none; }
+
+    /* 書籍グリッド */
+    .book-area { flex: 1; }
+
+    .book-area h2 {
+      font-size: 1.1rem;
       font-weight: normal;
-      text-align: left;
-      border: 1px solid #ddd;
-      letter-spacing: 0.1em;
-      vertical-align: top;
-    }
-
-    .company-table td {
-      padding: 16px 20px;
-      border: 1px solid #ddd;
-      line-height: 1.8;
-    }
-
-    /* 沿革 */
-    .history {
-      margin-bottom: 60px;
-    }
-
-    .history-item {
-      display: flex;
-      gap: 32px;
-      padding: 20px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .history-year {
-      min-width: 160px;
       color: #1a3a5c;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      padding-top: 2px;
+      letter-spacing: 0.15em;
+      border-left: 4px solid #1a3a5c;
+      padding-left: 12px;
+      margin-bottom: 24px;
     }
 
-    .history-content {
-      line-height: 1.9;
-      font-size: 0.95rem;
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
+
+    .book-card {
+      background: white;
+      border: 1px solid #ddd;
+      transition: box-shadow 0.2s;
+    }
+
+    .book-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #e8e0d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.6;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .book-info {
+      padding: 12px;
+    }
+
+    .book-genre {
+      font-size: 0.75rem;
+      color: white;
+      background: #1a3a5c;
+      padding: 2px 8px;
+      display: inline-block;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .book-title {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+      color: #222;
+    }
+
+    .book-author {
+      font-size: 0.78rem;
+      color: #777;
+      margin-bottom: 4px;
+    }
+
+    .book-price {
+      font-size: 0.85rem;
+      color: #1a3a5c;
+      font-weight: bold;
+    }
+
+    .book-card.hidden { display: none; }
 
     /* フッター */
     footer {
@@ -161,17 +220,22 @@
       padding: 32px;
       font-size: 0.85rem;
       letter-spacing: 0.1em;
-      opacity: 0.9;
+      margin-top: 60px;
     }
 
     /* スマホ対応 */
-    @media (max-width: 600px) {
-      header { flex-direction: column; gap: 8px; text-align: center; }
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 8px; text-align: center; padding: 16px; }
       nav ul { flex-wrap: wrap; justify-content: center; }
-      .hero h2 { font-size: 1.4rem; }
-      .history-item { flex-direction: column; gap: 8px; }
-      .history-year { min-width: auto; }
-      .company-table th { width: 120px; }
+      nav ul li a { padding: 10px 12px; font-size: 0.8rem; }
+      .main-layout { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .book-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h2 { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .book-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -206,99 +270,107 @@
   </div>
 
   <!-- メインコンテンツ -->
-  <div class="container">
+  <div class="main-layout">
 
-    <!-- 会社概要 -->
-    <h2 class="section-title">会社概要</h2>
-    <table class="company-table">
-      <tr>
-        <th>社名</th>
-        <td>株式会社 弘文社</td>
-      </tr>
-      <tr>
-        <th>代表取締役社長</th>
-        <td>岡﨑 靖</td>
-      </tr>
-      <tr>
-        <th>事業内容</th>
-        <td>国家・資格試験等 受験参考書出版物の発行および販売</td>
-      </tr>
-      <tr>
-        <th>社風</th>
-        <td>自由闊達</td>
-      </tr>
-      <tr>
-        <th>社是</th>
-        <td>創意無限</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒546-0012<br>大阪府大阪市東住吉区中野２丁目１－２７<br>TEL：(06) 6797-7441</td>
-      </tr>
-    </table>
+    <!-- サイドバー -->
+    <aside class="sidebar">
+      <h3>ジャンルから探す</h3>
+      <ul>
+        <li><a href="#" class="active" onclick="filterBooks('all'); return false;">すべて</a></li>
+        <li><a href="#" onclick="filterBooks('shobo'); return false;">消防設備士</a></li>
+        <li><a href="#" onclick="filterBooks('kiken'); return false;">危険物取扱者</a></li>
+        <li><a href="#" onclick="filterBooks('qc'); return false;">QC検定</a></li>
+        <li><a href="#" onclick="filterBooks('seko'); return false;">施工管理</a></li>
+        <li><a href="#" onclick="filterBooks('other'); return false;">その他</a></li>
+      </ul>
+    </aside>
 
-    <!-- 沿革 -->
-    <h2 class="section-title">沿革</h2>
-    <div class="history">
+    <!-- 書籍一覧 -->
+    <div class="book-area">
+      <h2>書籍一覧</h2>
+      <div class="book-grid" id="bookGrid">
 
-      <div class="history-item">
-        <div class="history-year">1904年（明治37年）</div>
-        <div class="history-content">湯川松次郎、19歳の時、大阪市東区平野町において書籍小売店を開業。</div>
+        <!-- 書籍1 -->
+        <div class="book-card" data-genre="seko">
+          <div class="book-cover">４週間でマスター<br>２級電気工事施工管理<br>第一次・第二次検定</div>
+          <div class="book-info">
+            <span class="book-genre">施工管理</span>
+            <div class="book-title">４週間でマスター　２級電気工事施工管理　第一次・第二次検定</div>
+            <div class="book-author">著者名</div>
+            <div class="book-price">￥0,000（税込）</div>
+          </div>
+        </div>
+
+        <!-- 書籍2 -->
+        <div class="book-card" data-genre="kiken">
+          <div class="book-cover">わかりやすい！<br>甲種危険物<br>取扱者試験</div>
+          <div class="book-info">
+            <span class="book-genre">危険物取扱者</span>
+            <div class="book-title">わかりやすい！甲種危険物取扱者試験</div>
+            <div class="book-author">著者名</div>
+            <div class="book-price">￥0,000（税込）</div>
+          </div>
+        </div>
+
+        <!-- 書籍3 -->
+        <div class="book-card" data-genre="shobo">
+          <div class="book-cover">本試験によく出る！<br>第４類消防設備士<br>問題集</div>
+          <div class="book-info">
+            <span class="book-genre">消防設備士</span>
+            <div class="book-title">本試験によく出る！第４類消防設備士問題集</div>
+            <div class="book-author">著者名</div>
+            <div class="book-price">￥0,000（税込）</div>
+          </div>
+        </div>
+
+        <!-- 書籍4 -->
+        <div class="book-card" data-genre="qc">
+          <div class="book-cover">本試験形式！<br>３級QC検定<br>模擬テスト</div>
+          <div class="book-info">
+            <span class="book-genre">QC検定</span>
+            <div class="book-title">本試験形式！３級QC検定模擬テスト</div>
+            <div class="book-author">著者名</div>
+            <div class="book-price">￥0,000（税込）</div>
+          </div>
+        </div>
+
+        <!-- 書籍5 -->
+        <div class="book-card" data-genre="seko">
+          <div class="book-cover">プロが教える<br>２級土木施工管理<br>第一次検定</div>
+          <div class="book-info">
+            <span class="book-genre">施工管理</span>
+            <div class="book-title">プロが教える２級土木施工管理　第一次検定</div>
+            <div class="book-author">著者名</div>
+            <div class="book-price">￥0,000（税込）</div>
+          </div>
+        </div>
+
       </div>
-
-      <div class="history-item">
-        <div class="history-year">1909年（明治42年）</div>
-        <div class="history-content">大阪市南区松屋町において明文館の称号で出版業を始める。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1926年（昭和元年）</div>
-        <div class="history-content">大阪市東区備後町１丁目に移転。美久仁文庫を刊行。立川文庫と講談小説の中間を狙った作風で大きな人気を得る。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1930年（昭和5年）</div>
-        <div class="history-content">大阪市南区順慶町に社屋を新築。湯川弘文社の新社名のもと、小学校・中学校参考書から教科書へと拡大。販売先は台湾・朝鮮・満州にまで及ぶ。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1945年（昭和20年）</div>
-        <div class="history-content">戦災により社屋を喪失。社名を「弘文社」に改称。終戦直後には日本初の「入社試験問題集」「学習図鑑」「社会科事典」などを刊行。特に「社会科事典」は爆発的にヒット。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1954年（昭和29年）</div>
-        <div class="history-content">岡﨑達が入社。昭和32年より会社再建に当たり、「運転免許シリーズ」「就職・公務員・教員受験シリーズ」などを刊行し成功。以来、安定した経営が続く。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1971年（昭和46年）</div>
-        <div class="history-content">湯川松次郎死去（86歳）。代表取締役社長に岡﨑達が就任。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">1977年（昭和52年）</div>
-        <div class="history-content">大阪市東住吉区中野２丁目に現社屋（敷地約110坪、５階建）を新築・移転。国家・資格試験の受験参考書を多数刊行するようになる。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">2016年（平成28年）</div>
-        <div class="history-content">代表取締役社長に岡﨑靖が就任。代表取締役会長に岡﨑達が就任。</div>
-      </div>
-
-      <div class="history-item">
-        <div class="history-year">2022年（令和4年）</div>
-        <div class="history-content">10月10日、岡﨑達が永眠する。享年90歳。現在は資格シリーズを400点ほど刊行し、続刊中。</div>
-      </div>
-
     </div>
-
   </div>
 
   <!-- フッター -->
   <footer>
     <p>Copyright © KOBUNSHA Co., Ltd. All Rights Reserved.</p>
   </footer>
+
+  <script>
+    function filterBooks(genre) {
+      const cards = document.querySelectorAll('.book-card');
+      const links = document.querySelectorAll('.sidebar a');
+
+      links.forEach(link => link.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (genre === 'all' || card.dataset.genre === genre) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>
