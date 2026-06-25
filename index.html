@@ -3,10 +3,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>弘文社</title>
+  <title>株式会社 弘文社</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Noto Serif JP", "游明朝", YuMincho, serif;
+      color: #333;
+      background: #fff;
+    }
+
+    /* ヘッダー */
+    header {
+      background: #1a3a5c;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      letter-spacing: 0.2em;
+    }
+
+    header p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      letter-spacing: 0.1em;
+    }
+
+    /* ナビゲーション */
+    nav {
+      background: #f5f0e8;
+      border-bottom: 2px solid #1a3a5c;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 14px 24px;
+      text-decoration: none;
+      color: #1a3a5c;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      border-right: 1px solid #ccc;
+      transition: background 0.2s;
+    }
+
+    nav ul li:first-child a { border-left: 1px solid #ccc; }
+
+    nav ul li a:hover { background: #1a3a5c; color: white; }
+
+    /* メインビジュアル */
+    .hero {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: 0.3em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.9;
+      letter-spacing: 0.2em;
+      line-height: 2;
+    }
+
+    /* コンテンツエリア */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* セクションタイトル */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: normal;
+      color: #1a3a5c;
+      letter-spacing: 0.2em;
+      border-left: 4px solid #1a3a5c;
+      padding-left: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* 会社概要テーブル */
+    .company-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 60px;
+    }
+
+    .company-table th {
+      width: 180px;
+      padding: 16px 20px;
+      background: #f5f0e8;
+      color: #1a3a5c;
+      font-weight: normal;
+      text-align: left;
+      border: 1px solid #ddd;
+      letter-spacing: 0.1em;
+      vertical-align: top;
+    }
+
+    .company-table td {
+      padding: 16px 20px;
+      border: 1px solid #ddd;
+      line-height: 1.8;
+    }
+
+    /* 沿革 */
+    .history {
+      margin-bottom: 60px;
+    }
+
+    .history-item {
+      display: flex;
+      gap: 32px;
+      padding: 20px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .history-year {
+      min-width: 160px;
+      color: #1a3a5c;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+    }
+
+    .history-content {
+      line-height: 1.9;
+      font-size: 0.95rem;
+    }
+
+    /* フッター */
+    footer {
+      background: #1a3a5c;
+      color: white;
+      text-align: center;
+      padding: 32px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      opacity: 0.9;
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 8px; text-align: center; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+      .hero h2 { font-size: 1.4rem; }
+      .history-item { flex-direction: column; gap: 8px; }
+      .history-year { min-width: auto; }
+      .company-table th { width: 120px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>弘文社</h1>
-  <p>ただいまサイトを準備中です。</p>
+
+  <!-- ヘッダー -->
+  <header>
+    <div>
+      <h1>株式会社 弘文社</h1>
+      <p>KOBUNSHA Co., Ltd.</p>
+    </div>
+    <p>国家・資格試験受験参考書の出版</p>
+  </header>
+
+  <!-- ナビゲーション -->
+  <nav>
+    <ul>
+      <li><a href="#">トップ</a></li>
+      <li><a href="#">試験情報</a></li>
+      <li><a href="#">書籍購入</a></li>
+      <li><a href="#">会社案内</a></li>
+      <li><a href="#">求人情報</a></li>
+      <li><a href="#">お問い合わせ</a></li>
+      <li><a href="#">書店様へ</a></li>
+    </ul>
+  </nav>
+
+  <!-- メインビジュアル -->
+  <div class="hero">
+    <h2>親切で、わかりやすく、くわしい本づくり</h2>
+    <p>明治37年創業　120年の歴史と実績<br>国家・資格試験受験参考書の専門出版社</p>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <div class="container">
+
+    <!-- 会社概要 -->
+    <h2 class="section-title">会社概要</h2>
+    <table class="company-table">
+      <tr>
+        <th>社名</th>
+        <td>株式会社 弘文社</td>
+      </tr>
+      <tr>
+        <th>代表取締役社長</th>
+        <td>岡﨑 靖</td>
+      </tr>
+      <tr>
+        <th>事業内容</th>
+        <td>国家・資格試験等 受験参考書出版物の発行および販売</td>
+      </tr>
+      <tr>
+        <th>社風</th>
+        <td>自由闊達</td>
+      </tr>
+      <tr>
+        <th>社是</th>
+        <td>創意無限</td>
+      </tr>
+      <tr>
+        <th>所在地</th>
+        <td>〒546-0012<br>大阪府大阪市東住吉区中野２丁目１－２７<br>TEL：(06) 6797-7441</td>
+      </tr>
+    </table>
+
+    <!-- 沿革 -->
+    <h2 class="section-title">沿革</h2>
+    <div class="history">
+
+      <div class="history-item">
+        <div class="history-year">1904年（明治37年）</div>
+        <div class="history-content">湯川松次郎、19歳の時、大阪市東区平野町において書籍小売店を開業。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1909年（明治42年）</div>
+        <div class="history-content">大阪市南区松屋町において明文館の称号で出版業を始める。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1926年（昭和元年）</div>
+        <div class="history-content">大阪市東区備後町１丁目に移転。美久仁文庫を刊行。立川文庫と講談小説の中間を狙った作風で大きな人気を得る。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1930年（昭和5年）</div>
+        <div class="history-content">大阪市南区順慶町に社屋を新築。湯川弘文社の新社名のもと、小学校・中学校参考書から教科書へと拡大。販売先は台湾・朝鮮・満州にまで及ぶ。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1945年（昭和20年）</div>
+        <div class="history-content">戦災により社屋を喪失。社名を「弘文社」に改称。終戦直後には日本初の「入社試験問題集」「学習図鑑」「社会科事典」などを刊行。特に「社会科事典」は爆発的にヒット。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1954年（昭和29年）</div>
+        <div class="history-content">岡﨑達が入社。昭和32年より会社再建に当たり、「運転免許シリーズ」「就職・公務員・教員受験シリーズ」などを刊行し成功。以来、安定した経営が続く。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1971年（昭和46年）</div>
+        <div class="history-content">湯川松次郎死去（86歳）。代表取締役社長に岡﨑達が就任。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">1977年（昭和52年）</div>
+        <div class="history-content">大阪市東住吉区中野２丁目に現社屋（敷地約110坪、５階建）を新築・移転。国家・資格試験の受験参考書を多数刊行するようになる。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">2016年（平成28年）</div>
+        <div class="history-content">代表取締役社長に岡﨑靖が就任。代表取締役会長に岡﨑達が就任。</div>
+      </div>
+
+      <div class="history-item">
+        <div class="history-year">2022年（令和4年）</div>
+        <div class="history-content">10月10日、岡﨑達が永眠する。享年90歳。現在は資格シリーズを400点ほど刊行し、続刊中。</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <p>Copyright © KOBUNSHA Co., Ltd. All Rights Reserved.</p>
+  </footer>
+
 </body>
 </html>
